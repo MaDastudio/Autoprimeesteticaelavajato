@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoPrime | Estética Automotiva &amp; Lava Jato</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            base: '#090b10',
+            surface: '#11151f',
+            surfaceLight: '#181e2c',
+            gold: '#d4af37',
+            goldHover: '#e5c150'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="min-h-screen flex flex-col selection:bg-gold selection:text-base">
+
+  <!-- Cabeçalho -->
+  <header class="sticky top-0 z-40 bg-base/95 backdrop-blur border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="#servicos" data-route="servicos" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-gold to-amber-600 flex items-center justify-center text-base font-extrabold text-sm tracking-tight shadow-md shadow-gold/10">
+          AP
+        </div>
+        <span class="text-base font-bold tracking-tight text-white group-hover:text-gold transition-colors">AutoPrime</span>
+      </a>
+
+      <!-- Menu único no canto direito -->
+      <div class="relative" id="client-menu-wrapper">
+        <button id="client-menu-btn" type="button" class="btn-secondary">
+          <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <span>Menu</span>
+          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+
+        <div id="client-menu-dropdown" class="hidden absolute right-0 mt-2 w-60 rounded-xl bg-surface border border-white/15 shadow-2xl py-1.5 z-50">
+          <button type="button" data-route="servicos" class="nav-link w-full text-left px-3.5 py-2 text-sm text-slate-200 hover:bg-white/5 flex items-center justify-between">
+            <span>Lavagens &amp; Tratamentos</span>
+            <span class="text-xs text-slate-500">01</span>
+          </button>
+          <button type="button" data-route="veiculos" class="nav-link w-full text-left px-3.5 py-2 text-sm text-slate-200 hover:bg-white/5 flex items-center justify-between">
+            <span>Tipos de Veículo</span>
+            <span class="text-xs text-slate-500">02</span>
+          </button>
+          <button type="button" data-route="agendamento" class="nav-link w-full text-left px-3.5 py-2 text-sm text-slate-200 hover:bg-white/5 flex items-center justify-between">
+            <span>Cadastro &amp; Horário</span>
+            <span class="text-xs text-slate-500">03</span>
+          </button>
+          <button type="button" data-route="pagamento" class="nav-link w-full text-left px-3.5 py-2 text-sm text-slate-200 hover:bg-white/5 flex items-center justify-between">
+            <span>Pagamento</span>
+            <span class="text-xs text-slate-500">04</span>
+          </button>
+          <button type="button" data-route="confirmacao" class="nav-link w-full text-left px-3.5 py-2 text-sm text-slate-200 hover:bg-white/5 flex items-center justify-between">
+            <span>Confirmação</span>
+            <span class="text-xs text-slate-500">05</span>
+          </button>
+          <div class="my-1 border-t border-white/10"></div>
+          <button type="button" id="open-lookup-modal" class="w-full text-left px-3.5 py-2 text-sm text-gold hover:bg-white/5 flex items-center gap-2 font-medium">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <span>Consultar OS</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-7">
+
+    <!-- 01. LAVAGENS & TRATAMENTOS -->
+    <section id="view-servicos" class="page-view fade-in space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-gold">Etapa 01</span>
+          <h1 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Lavagens &amp; Tratamentos</h1>
+          <p class="text-sm text-slate-400 mt-1">Selecione um ou mais serviços desejados para o atendimento.</p>
+        </div>
+        <div class="text-xs text-slate-400 bg-surface px-3 py-2 rounded-lg border border-white/10">
+          Selecionados: <strong id="count-selected-services" class="text-gold">0</strong>
+        </div>
+      </div>
+
+      <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <div class="panel rounded-xl p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div class="text-sm text-slate-300">
+          Tempo base estimado: <strong id="services-base-duration" class="text-white">0 min</strong>
+        </div>
+        <button type="button" id="btn-to-vehicles" class="btn-primary">
+          <span>Avançar para Veículos</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- 02. TIPOS DE VEÍCULO -->
+    <section id="view-veiculos" class="page-view hidden fade-in space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-gold">Etapa 02</span>
+          <h1 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Tipos de Veículo</h1>
+          <p class="text-sm text-slate-400 mt-1">Escolha um ou mais veículos para o atendimento. Você pode adicionar mais de um veículo do mesmo porte ou de portes diferentes.</p>
+        </div>
+        <div class="text-xs text-slate-400 bg-surface px-3 py-2 rounded-lg border border-white/10">
+          Total de veículos: <strong id="count-selected-vehicles" class="text-gold">0</strong>
+        </div>
+      </div>
+
+      <div id="vehicles-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <div class="panel rounded-xl p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-4 text-sm">
+          <span class="text-slate-300">Duração estimada total: <strong id="vehicles-total-duration" class="text-white">0 min</strong></span>
+          <span class="text-slate-300">Valor estimado: <strong id="vehicles-total-price" class="text-gold">R$ 0,00</strong></span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button type="button" data-route="servicos" class="btn-secondary">Voltar</button>
+          <button type="button" id="btn-to-booking" class="btn-primary">
+            <span>Avançar para Cadastro</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. CADASTRO & HORÁRIO -->
+    <section id="view-agendamento" class="page-view hidden fade-in space-y-6">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-wider text-gold">Etapa 03</span>
+        <h1 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Cadastro &amp; Horário</h1>
+        <p class="text-sm text-slate-400 mt-1">Preencha seus dados, informe a placa de cada veículo selecionado e escolha a data e o horário.</p>
+      </div>
+
+      <form id="booking-form" class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 space-y-5">
+          <div class="panel rounded-xl p-5 space-y-4">
+            <h2 class="text-sm font-semibold text-white uppercase tracking-wider">Dados do Cliente</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1.5">Nome completo *</label>
+                <input type="text" id="client-name" required placeholder="Ex.: Carlos Almeida" class="input-field">
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1.5">WhatsApp *</label>
+                <input type="tel" id="client-whatsapp" required placeholder="(21) 99999-9999" class="input-field">
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-medium text-slate-300 mb-1.5">E-mail (opcional)</label>
+                <input type="email" id="client-email" placeholder="cliente@email.com" class="input-field">
+              </div>
+            </div>
+          </div>
+
+          <div class="panel rounded-xl p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-sm font-semibold text-white uppercase tracking-wider">Identificação dos Veículos</h2>
+              <span class="text-xs text-slate-400">Senha da OS gerada automaticamente</span>
+            </div>
+            <div id="vehicle-plates-container" class="space-y-3"></div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">Observações sobre os veículos ou serviços (opcional)</label>
+              <textarea id="client-notes" rows="2" placeholder="Ex.: atenção especial nos bancos traseiros ou manchas na pintura..." class="input-field"></textarea>
+            </div>
+          </div>
+
+          <div class="panel rounded-xl p-5 space-y-4">
+            <h2 class="text-sm font-semibold text-white uppercase tracking-wider">Data e Horário</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1.5">Data do atendimento *</label>
+                <input type="date" id="booking-date" required class="input-field">
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1.5">Horário de início *</label>
+                <select id="booking-time" required class="input-field"></select>
+              </div>
+            </div>
+            <div class="rounded-lg bg-amber-500/10 border border-amber-500/30 p-3 text-xs text-amber-200 leading-relaxed">
+              <strong>Atenção:</strong> Os horários exibidos e o término previsto são <strong>estimados</strong>, podendo sofrer pequenas variações conforme o estado de sujeira do veículo ou imprevistos operacionais.
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="panel rounded-xl p-5 space-y-4 sticky top-20">
+            <h2 class="text-sm font-semibold text-white uppercase tracking-wider">Resumo do Atendimento</h2>
+            <div id="booking-summary-box" class="space-y-3 text-sm text-slate-300"></div>
+            <div class="pt-3 border-t border-white/10 flex flex-col gap-2">
+              <button type="submit" class="btn-primary w-full">
+                <span>Continuar para Pagamento</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                </svg>
+              </button>
+              <button type="button" data-route="veiculos" class="btn-secondary w-full">Voltar</button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- 04. PAGAMENTO -->
+    <section id="view-pagamento" class="page-view hidden fade-in space-y-6">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-wider text-gold">Etapa 04</span>
+        <h1 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Pagamento</h1>
+        <p class="text-sm text-slate-400 mt-1">Conclua o pagamento via Pix ou Link Bancário e envie o comprovante para liberar sua Ordem de Serviço.</p>
+      </div>
+
+      <div id="payment-empty-guard" class="hidden panel rounded-xl p-6 text-center space-y-3">
+        <p class="text-sm text-slate-300">Nenhum pré-agendamento preenchido no momento.</p>
+        <button type="button" data-route="servicos" class="btn-primary">Iniciar Agendamento</button>
+      </div>
+
+      <div id="payment-content" class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 space-y-5">
+          <div class="panel rounded-xl p-5 space-y-4">
+            <h2 class="text-sm font-semibold text-white uppercase tracking-wider">Forma de Pagamento</h2>
+            <div id="payment-method-buttons" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button type="button" data-payment-method="pix" class="selectable-btn is-selected rounded-xl border border-white/15 bg-surfaceLight p-4 text-left flex items-start justify-between gap-3">
+                <div>
+                  <div class="text-sm font-semibold text-white">Pix Instantâneo</div>
+                  <div class="text-xs text-slate-400 mt-0.5">Copie a chave Pix da empresa e realize a transferência pelo app do seu banco.</div>
+                </div>
+                <span class="check-badge">✓</span>
+              </button>
+              <button type="button" data-payment-method="link_cartao" class="selectable-btn rounded-xl border border-white/15 bg-surfaceLight p-4 text-left flex items-start justify-between gap-3">
+                <div>
+                  <div class="text-sm font-semibold text-white">Cartão via Link Bancário</div>
+                  <div class="text-xs text-slate-400 mt-0.5">Pagamento seguro direto pelo link oficial do banco digital da empresa.</div>
+                </div>
+                <span class="check-badge">✓</span>
+              </button>
+            </div>
+
+            <div id="box-pay-pix" class="rounded-xl bg-base border border-white/10 p-4 space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <span class="text-xs text-slate-400 block">Chave Pix</span>
+                  <code id="display-pix-key" class="text-sm font-semibold text-gold break-all"></code>
+                </div>
+                <button type="button" id="btn-copy-pix" class="btn-secondary shrink-0">Copiar Chave Pix</button>
+              </div>
+            </div>
+
+            <div id="box-pay-link" class="hidden rounded-xl bg-base border border-white/10 p-4 space-y-3">
+              <p class="text-xs text-slate-300">Abra o link de pagamento correspondente ao seu atendimento para pagar no cartão com segurança:</p>
+              <div id="payment-links-list" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <div class="panel rounded-xl p-5 space-y-4">
+            <h2 class="text-sm font-semibold text-white uppercase tracking-wider">Comprovante de Pagamento</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1.5">Código da transação ou observação</label>
+                <input type="text" id="receipt-code" placeholder="Ex.: ID Pix / NSU / Nome do pagador" class="input-field">
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1.5">Anexar imagem/PDF do comprovante (opcional)</label>
+                <input type="file" id="receipt-file" accept="image/*,.pdf" class="input-field text-xs file:mr-3 file:py-1 file:px-2.5 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-gold file:text-base">
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button type="button" id="btn-confirm-payment" class="btn-primary">
+                <span>Confirmar Pagamento e Finalizar Agendamento</span>
+              </button>
+              <button type="button" id="btn-send-receipt-wa" class="btn-secondary">
+                <span>Enviar Comprovante via WhatsApp</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="panel rounded-xl p-5 space-y-4 sticky top-20">
+            <h2 class="text-sm font-semibold text-white uppercase tracking-wider">Resumo do Pedido</h2>
+            <div id="payment-summary-box" class="space-y-3 text-sm text-slate-300"></div>
+            <button type="button" data-route="agendamento" class="btn-secondary w-full">Editar Dados</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. CONFIRMAÇÃO -->
+    <section id="view-confirmacao" class="page-view hidden fade-in space-y-6">
+      <div id="confirmation-locked" class="hidden panel rounded-xl p-6 text-center space-y-3">
+        <h2 class="text-base font-semibold text-white">Nenhuma Ordem de Serviço confirmada</h2>
+        <p class="text-sm text-slate-400">O agendamento só é concluído após a etapa de pagamento.</p>
+        <button type="button" data-route="servicos" class="btn-primary">Ir para Serviços</button>
+      </div>
+
+      <div id="confirmation-card" class="hidden panel rounded-xl p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+              </svg>
+            </div>
+            <div>
+              <h1 class="text-lg font-bold text-white">Atendimento Confirmado</h1>
+              <p class="text-xs text-slate-400">Guarde sua senha da OS e as placas para acompanhar o serviço.</p>
+            </div>
+          </div>
+          <div class="bg-base border border-gold/40 rounded-lg px-3.5 py-2 text-right">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Senha da OS</span>
+            <span id="conf-os-password" class="text-base font-bold text-gold tracking-widest"></span>
+          </div>
+        </div>
+
+        <div id="confirmation-details" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm"></div>
+
+        <div class="rounded-lg bg-amber-500/10 border border-amber-500/30 p-3 text-xs text-amber-200">
+          Horário sujeito a pequenas variações conforme condições do veículo ou imprevistos operacionais.
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button type="button" id="btn-conf-whatsapp" class="btn-primary">
+            <span>Enviar Resumo no WhatsApp</span>
+          </button>
+          <button type="button" id="btn-new-booking" class="btn-secondary">Novo Agendamento</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. ÁREA INTERNA / RESTRITA -->
+    <section id="view-admin" class="page-view hidden fade-in space-y-6">
+      <div id="admin-login-box" class="max-w-md mx-auto panel rounded-xl p-6 space-y-4">
+        <div class="space-y-1">
+          <h1 class="text-lg font-bold text-white">Acesso Restrito</h1>
+          <p class="text-xs text-slate-400">Identifique-se com seu usuário e senha autorizados.</p>
+        </div>
+        <form id="admin-login-form" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Usuário</label>
+            <input type="text" id="admin-user-input" required autocomplete="username" class="input-field">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Senha</label>
+            <input type="password" id="admin-pass-input" required autocomplete="current-password" class="input-field">
+          </div>
+          <p id="admin-login-error" class="hidden text-xs text-rose-400">Usuário ou senha inválidos.</p>
+          <button type="submit" class="btn-primary w-full">Entrar</button>
+        </form>
+      </div>
+
+      <div id="admin-dashboard" class="hidden space-y-5">
+        <div class="panel rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-slate-400">Operador ativo</span>
+              <span id="cloud-status-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-white/10">Modo Local</span>
+            </div>
+            <div class="text-sm font-semibold text-white mt-0.5">
+              <span id="admin-current-operator"></span>
+              <span id="admin-current-role" class="ml-2 text-xs px-2 py-0.5 rounded bg-gold/15 text-gold"></span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <div class="relative" id="admin-menu-wrapper">
+              <button type="button" id="admin-menu-btn" class="btn-secondary">
+                <span id="admin-active-tab-label">Ordens &amp; Serviços</span>
+                <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </button>
+              <div id="admin-menu-dropdown" class="hidden absolute right-0 mt-2 w-64 rounded-xl bg-surface border border-white/15 shadow-2xl py-1.5 z-50">
+                <button type="button" data-admin-tab="ordens" class="admin-tab-option w-full text-left px-3.5 py-2 text-sm text-slate-200 hover:bg-white/5">Ordens &amp; Serviços</button>
+                <button type="button" data-admin-tab="pagamentos" class="admin-tab-option w-full text-left px-3.5 py-2 text-sm text-slate-200 hover:bg-white/5">Confirmação de Pagamentos</button>
+                <button type="button" data-admin-tab="links" class="admin-tab-option w-full text-left px-3.5 py-2 text-sm text-slate-200 hover:bg-white/5">Links de Pagamento &amp; WhatsApp</button>
+                <button type="button" data-admin-tab="precos" class="admin-tab-option w-full text-left px-3.5 py-2 text-sm text-slate-200 hover:bg-white/5">Tabela de Preços &amp; Tempos</button>
+                <button type="button" data-admin-tab="equipe" class="admin-tab-option w-full text-left px-3.5 py-2 text-sm text-slate-200 hover:bg-white/5">Equipe &amp; Cartão de Acesso</button>
+                <button type="button" data-admin-tab="nuvem" class="admin-tab-option w-full text-left px-3.5 py-2 text-sm text-slate-200 hover:bg-white/5">Sincronização Nuvem</button>
+                <button type="button" data-admin-tab="auditoria" class="admin-tab-option w-full text-left px-3.5 py-2 text-sm text-slate-200 hover:bg-white/5">Registro de Acessos</button>
+                <div class="my-1 border-t border-white/10"></div>
+                <button type="button" data-admin-tab="senha" class="admin-tab-option w-full text-left px-3.5 py-2 text-sm text-gold hover:bg-white/5">Trocar Senha</button>
+              </div>
+            </div>
+            <button type="button" id="btn-admin-logout" class="btn-secondary">Sair</button>
+          </div>
+        </div>
+
+        <!-- Tópico: Ordens & Serviços -->
+        <div id="admin-tab-ordens" class="admin-subview space-y-4">
+          <div class="panel rounded-xl p-4 flex flex-col sm:flex-row gap-3">
+            <input type="text" id="admin-search-os" placeholder="Buscar por placa, senha da OS ou nome do cliente..." class="input-field">
+            <select id="admin-filter-status" class="input-field sm:w-52">
+              <option value="todos">Todos os status</option>
+              <option value="Pendente de Pagamento">Pendente de Pagamento</option>
+              <option value="Liberada / Aguardando">Liberada / Aguardando</option>
+              <option value="Em Execução">Em Execução</option>
+              <option value="Finalizado">Finalizado</option>
+            </select>
+          </div>
+          <div id="admin-orders-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Tópico: Confirmação de Pagamentos -->
+        <div id="admin-tab-pagamentos" class="admin-subview hidden space-y-4">
+          <div id="admin-payments-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Tópico: Links de Pagamento & WhatsApp -->
+        <div id="admin-tab-links" class="admin-subview hidden">
+          <form id="admin-links-form" class="panel rounded-xl p-5 space-y-4">
+            <h2 class="text-sm font-semibold text-white uppercase tracking-wider">Configuração de Recebimentos &amp; WhatsApp</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">WhatsApp da Empresa (somente números com DDI/DDD)</label>
+                <input type="text" id="cfg-company-wa" placeholder="5521999999999" class="input-field">
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Chave Pix</label>
+                <input type="text" id="cfg-pix-key" placeholder="CNPJ, e-mail, telefone ou chave aleatória" class="input-field">
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-white/10">
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Link Bancário — Carro</label>
+                <input type="url" id="cfg-link-carro" placeholder="https://..." class="input-field">
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Link Bancário — Moto</label>
+                <input type="url" id="cfg-link-moto" placeholder="https://..." class="input-field">
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Link Bancário — SUV</label>
+                <input type="url" id="cfg-link-suv" placeholder="https://..." class="input-field">
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Link Bancário — Camionete</label>
+                <input type="url" id="cfg-link-camionete" placeholder="https://..." class="input-field">
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-medium text-slate-300 mb-1">Link Bancário — Caminhão</label>
+                <input type="url" id="cfg-link-caminhao" placeholder="https://..." class="input-field">
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button type="submit" class="btn-primary">Salvar Configurações</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tópico: Tabela de Preços & Tempos -->
+        <div id="admin-tab-precos" class="admin-subview hidden space-y-5">
+          <div class="panel rounded-xl p-5 space-y-4">
+            <h2 class="text-sm font-semibold text-white uppercase tracking-wider">Serviços e Tratamentos</h2>
+            <div id="admin-services-editor" class="space-y-3"></div>
+          </div>
+          <div class="panel rounded-xl p-5 space-y-4">
+            <h2 class="text-sm font-semibold text-white uppercase tracking-wider">Fatores por Porte de Veículo</h2>
+            <div id="admin-vehicles-editor" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <!-- Tópico: Equipe & Cartão de Acesso -->
+        <div id="admin-tab-equipe" class="admin-subview hidden space-y-5">
+          <form id="admin-new-staff-form" class="panel rounded-xl p-5 space-y-4">
+            <h2 class="text-sm font-semibold text-white uppercase tracking-wider">Cadastrar Operador &amp; Cartão de Acesso</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Nome</label>
+                <input type="text" id="staff-name" required class="input-field">
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Usuário</label>
+                <input type="text" id="staff-username" required class="input-field">
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Senha inicial</label>
+                <input type="password" id="staff-password" required class="input-field">
+              </div>
+            </div>
+            <div class="space-y-2">
+              <span class="block text-xs font-medium text-slate-300">Permissões do Cartão de Acesso:</span>
+              <div id="staff-permission-buttons" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
+                <button type="button" data-perm-value="ordens" class="perm-btn is-selected">
+                  <span>Ordens &amp; Serviços</span>
+                  <span class="check-badge">✓</span>
+                </button>
+                <button type="button" data-perm-value="pagamentos" class="perm-btn">
+                  <span>Confirmação de Pagamentos</span>
+                  <span class="check-badge">✓</span>
+                </button>
+                <button type="button" data-perm-value="links" class="perm-btn">
+                  <span>Links &amp; WhatsApp</span>
+                  <span class="check-badge">✓</span>
+                </button>
+                <button type="button" data-perm-value="precos" class="perm-btn">
+                  <span>Tabela de Preços</span>
+                  <span class="check-badge">✓</span>
+                </button>
+                <button type="button" data-perm-value="equipe" class="perm-btn">
+                  <span>Equipe &amp; Acessos</span>
+                  <span class="check-badge">✓</span>
+                </button>
+                <button type="button" data-perm-value="nuvem" class="perm-btn">
+                  <span>Sincronização Nuvem</span>
+                  <span class="check-badge">✓</span>
+                </button>
+                <button type="button" data-perm-value="auditoria" class="perm-btn">
+                  <span>Registro de Acessos</span>
+                  <span class="check-badge">✓</span>
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="btn-primary">Salvar Operador</button>
+          </form>
+
+          <div class="panel rounded-xl p-5 space-y-3">
+            <h2 class="text-sm font-semibold text-white uppercase tracking-wider">Operadores Cadastrados</h2>
+            <div id="admin-staff-list" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- Tópico: Sincronização Nuvem -->
+        <div id="admin-tab-nuvem" class="admin-subview hidden">
+          <div class="panel rounded-xl p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-semibold text-white uppercase tracking-wider">Sincronização entre Aparelhos (Firebase Firestore)</h2>
+                <p class="text-xs text-slate-400 mt-0.5">Conecte um projeto Firebase para compartilhar ordens, preços, equipe e configurações entre celular, tablet e computador.</p>
+              </div>
+              <span id="cloud-tab-status" class="text-xs px-2.5 py-1 rounded-md bg-base border border-white/10 text-slate-300">Desconectado</span>
+            </div>
+
+            <form id="cloud-config-form" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1">API Key</label>
+                  <input type="text" id="cloud-api-key" placeholder="AIzaSy..." class="input-field">
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1">Auth Domain</label>
+                  <input type="text" id="cloud-auth-domain" placeholder="seu-projeto.firebaseapp.com" class="input-field">
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1">Project ID</label>
+                  <input type="text" id="cloud-project-id" placeholder="seu-projeto-id" class="input-field">
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1">App ID</label>
+                  <input type="text" id="cloud-app-id" placeholder="1:123456:web:abcdef" class="input-field">
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-medium text-slate-300 mb-1">Código da Unidade / Workspace</label>
+                  <input type="text" id="cloud-workspace-id" placeholder="autoprime_unidade_01" class="input-field">
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                <button type="submit" class="btn-primary">Salvar e Conectar Nuvem</button>
+                <button type="button" id="btn-cloud-push" class="btn-secondary">Enviar Dados Locais para a Nuvem</button>
+                <button type="button" id="btn-cloud-pull" class="btn-secondary">Baixar Dados da Nuvem</button>
+                <button type="button" id="btn-cloud-disconnect" class="btn-secondary">Desconectar Nuvem</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Tópico: Registro de Acessos -->
+        <div id="admin-tab-auditoria" class="admin-subview hidden">
+          <div class="panel rounded-xl p-5 space-y-3">
+            <h2 class="text-sm font-semibold text-white uppercase tracking-wider">Histórico de Acessos por Tópico</h2>
+            <div id="admin-audit-list" class="space-y-2 text-xs"></div>
+          </div>
+        </div>
+
+        <!-- Tópico: Trocar Senha -->
+        <div id="admin-tab-senha" class="admin-subview hidden">
+          <form id="admin-change-pass-form" class="panel rounded-xl p-5 max-w-md space-y-4">
+            <h2 class="text-sm font-semibold text-white uppercase tracking-wider">Alterar Senha de Acesso</h2>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Senha atual</label>
+              <input type="password" id="cp-current" required class="input-field">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Nova senha</label>
+              <input type="password" id="cp-new" required minlength="4" class="input-field">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Confirmar nova senha</label>
+              <input type="password" id="cp-confirm" required minlength="4" class="input-field">
+            </div>
+            <button type="submit" class="btn-primary">Atualizar Senha</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="border-t border-white/10 py-5 mt-10">
+    <div class="max-w-5xl mx-auto px-4 flex items-center justify-between text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="w-5 h-5 rounded bg-gradient-to-br from-gold to-amber-600 text-base font-extrabold text-[10px] flex items-center justify-center">AP</span>
+        <span class="font-medium text-slate-400">AutoPrime</span>
+      </div>
+      <a href="#admin" data-route="admin" class="text-slate-600 hover:text-slate-400 transition-colors">Área Interna</a>
+    </div>
+  </footer>
+
+  <!-- Modal Consulta OS (Cliente) -->
+  <div id="lookup-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="panel rounded-xl max-w-md w-full p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold text-white">Consultar Ordem de Serviço</h2>
+        <button type="button" id="close-lookup-modal" class="text-slate-400 hover:text-white text-sm">Fechar</button>
+      </div>
+      <form id="lookup-form" class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Placa do veículo</label>
+          <input type="text" id="lookup-plate" required placeholder="ABC1D23" class="input-field uppercase">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Senha da OS</label>
+          <input type="text" id="lookup-password" required placeholder="Ex.: AP4829" class="input-field uppercase">
+        </div>
+        <button type="submit" class="btn-primary w-full">Consultar</button>
+      </form>
+      <div id="lookup-result" class="hidden rounded-lg bg-base border border-white/10 p-3.5 text-xs space-y-1.5"></div>
+    </div>
+  </div>
+
+  <!-- Modal Confirmação de Senha por Tópico na Área Restrita -->
+  <div id="topic-auth-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="panel rounded-xl max-w-sm w-full p-5 space-y-4">
+      <div>
+        <h2 class="text-base font-bold text-white">Confirmação de Acesso</h2>
+        <p class="text-xs text-slate-400 mt-0.5">Informe sua senha para abrir <strong id="topic-auth-target-name" class="text-gold"></strong>.</p>
+      </div>
+      <form id="topic-auth-form" class="space-y-3">
+        <input type="password" id="topic-auth-password" required placeholder="Digite sua senha" class="input-field">
+        <p id="topic-auth-error" class="hidden text-xs text-rose-400">Senha incorreta ou sem permissão para este tópico.</p>
+        <div class="flex items-center justify-end gap-2">
+          <button type="button" id="topic-auth-cancel" class="btn-secondary">Cancelar</button>
+          <button type="submit" class="btn-primary">Confirmar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast de Notificação -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-surface border border-gold/40 text-white text-xs font-medium px-4 py-3 rounded-lg shadow-xl"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
